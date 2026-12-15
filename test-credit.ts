@@ -7,7 +7,6 @@ for (const line of envFile.split("\n")) {
     process.env.DATABASE_URL = line.split("=").slice(1).join("=").trim().replace(/['"]/g, "");
   }
 }
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
 import { db, walletsTable } from "@workspace/db";
 import { creditWallet } from "./artifacts/api-server/src/lib/wallet.js";

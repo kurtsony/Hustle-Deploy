@@ -1,0 +1,42 @@
+version: 2
+updates:
+- package-ecosystem: npm
+  directory: /
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 2
+  groups:
+    npm-patches:
+      applies-to: version-updates
+      patterns:
+      - '*'
+      update-types:
+      - patch
+      - minor
+    npm-security:
+      applies-to: security-updates
+      patterns:
+      - '*'
+      update-types:
+      - patch
+      - minor
+- package-ecosystem: pip
+  directory: /artifacts/api-server
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 2
+  groups:
+    pip-patches:
+      applies-to: version-updates
+      patterns:
+      - '*'
+      update-types:
+      - patch
+      - minor
+    pip-security:
+      applies-to: security-updates
+      patterns:
+      - '*'
+      update-types:
+      - patch
+      - minor

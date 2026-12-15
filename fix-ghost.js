@@ -1,8 +1,6 @@
 import fs from "fs";
 import pg from "pg";
 
-// Instruct the Node process to temporarily accept the self-signed certificate
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
 const localEnvFile = fs.readFileSync(".env", "utf-8");
 let activeDatabaseUrl = "";
@@ -14,8 +12,22 @@ for (const lineEntry of localEnvFile.split("\n")) {
 }
 
 const { Pool } = pg;
+// Verify remote certificates. Use NODE_EXTRA_CA_CERTS for private CAs.
+const databaseUrl = (() => {
+  try {
+    return new URL(activeDatabaseUrl);
+  } catch {
+    throw new Error("Invalid DATABASE_URL configuration");
+  }
+})();
+const local = ["localhost", "127.0.0.1", "[::1]"].includes(databaseUrl.hostname)
+  && !databaseUrl.searchParams.has("host");
+if (!local || process.env.NODE_ENV === "production") {
+  databaseUrl.searchParams.delete("ssl");
+  databaseUrl.searchParams.set("sslmode", "verify-full");
+}
 const cleanupPool = new Pool({
-  connectionString: activeDatabaseUrl,
+  connectionString: databaseUrl.toString(),
   max: 1
 });
 
