@@ -59,7 +59,8 @@ export default defineConfig({
         zod: {
           coerce: {
             query: ['boolean', 'number', 'string'],
-            param: ['boolean', 'number', 'string'],
+            // URL path values already arrive as strings. Preserve UUID format validation.
+            param: ['boolean', 'number'],
             body: ['bigint', 'date'],
             response: ['bigint', 'date'],
           },
