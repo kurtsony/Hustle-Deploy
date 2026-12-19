@@ -65,7 +65,7 @@ export const CreateWorkerBody = zod.object({
  * @summary Get a worker by ID
  */
 export const GetWorkerParams = zod.object({
-  id: zod.coerce.string(),
+  id: zod.string(),
 });
 
 export const GetWorkerResponse = zod.object({
@@ -88,7 +88,7 @@ export const GetWorkerResponse = zod.object({
  * @summary Get a worker by phone number
  */
 export const GetWorkerByPhoneParams = zod.object({
-  phone: zod.coerce.string(),
+  phone: zod.string(),
 });
 
 export const GetWorkerByPhoneResponse = zod.object({
@@ -135,7 +135,7 @@ export const ListZonesResponse = zod.object({
  * @summary Get a zone by ID
  */
 export const GetZoneParams = zod.object({
-  id: zod.coerce.string(),
+  id: zod.string(),
 });
 
 export const GetZoneResponse = zod.object({
@@ -159,7 +159,7 @@ export const GetZoneResponse = zod.object({
  * @summary Update zone data
  */
 export const UpdateZoneParams = zod.object({
-  id: zod.coerce.string(),
+  id: zod.string(),
 });
 
 export const UpdateZoneBody = zod.object({
@@ -229,7 +229,7 @@ export const CreatePolicyBody = zod.object({
  * @summary Get a policy by ID
  */
 export const GetPolicyParams = zod.object({
-  id: zod.coerce.string(),
+  id: zod.string(),
 });
 
 export const GetPolicyResponse = zod.object({
@@ -296,7 +296,7 @@ export const ListClaimsResponse = zod.object({
  * @summary Get a claim by ID
  */
 export const GetClaimParams = zod.object({
-  id: zod.coerce.string(),
+  id: zod.string(),
 });
 
 export const GetClaimResponse = zod.object({
@@ -331,7 +331,7 @@ export const GetClaimResponse = zod.object({
  * @summary Update claim status
  */
 export const UpdateClaimParams = zod.object({
-  id: zod.coerce.string(),
+  id: zod.string(),
 });
 
 export const UpdateClaimBody = zod.object({
@@ -470,7 +470,7 @@ export const TriggerDisruptionResponse = zod.object({
  * @summary Resolve/end a disruption in a zone
  */
 export const ResolveDisruptionParams = zod.object({
-  zoneId: zod.coerce.string(),
+  zoneId: zod.string(),
 });
 
 export const ResolveDisruptionResponse = zod.object({
@@ -533,7 +533,7 @@ export const GetLossRatioResponse = zod.object({
  * @summary Get premium history for a worker
  */
 export const GetPremiumHistoryParams = zod.object({
-  workerId: zod.coerce.string(),
+  workerId: zod.string(),
 });
 
 export const GetPremiumHistoryResponse = zod.object({
@@ -602,7 +602,7 @@ export const EvaluateFraudClaimResponse = zod.object({
  * @summary Fetch the full audit log and XGBoost breakdown for a claim
  */
 export const GetFraudAuditLogParams = zod.object({
-  claim_id: zod.coerce.string().uuid(),
+  claim_id: zod.string().uuid(),
 });
 
 export const GetFraudAuditLogResponseItem = zod.object({
@@ -625,7 +625,7 @@ export const GetFraudAuditLogResponse = zod.array(GetFraudAuditLogResponseItem);
  * @summary Fetch recent signals and fraud evaluations mapped to a worker ID
  */
 export const GetWorkerSignalHistoryParams = zod.object({
-  worker_id: zod.coerce.string().uuid(),
+  worker_id: zod.string().uuid(),
 });
 
 export const GetWorkerSignalHistoryResponseItem = zod.object({
